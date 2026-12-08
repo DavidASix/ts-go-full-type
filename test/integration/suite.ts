@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import * as vscode from "vscode";
+import { SUPPORTED_NATIVE_VERSIONS } from "./environment";
 import { ViewDriver, findRow, type TreeRow } from "./viewDriver";
 
 const EXTENSION_ID = "undefined_publisher.ts-full-type-viewer";
@@ -8,7 +9,7 @@ const EXTENSION_ID = "undefined_publisher.ts-full-type-viewer";
 export async function run(): Promise<void> {
   const native = vscode.extensions.getExtension("TypeScriptTeam.native-preview");
   assert.ok(native);
-  assert.equal(native.packageJSON.version, "1.0.1");
+  assert.ok(SUPPORTED_NATIVE_VERSIONS.includes(native.packageJSON.version));
   await native.activate();
   assert.equal(native.isActive, true);
   const extension = vscode.extensions.getExtension(EXTENSION_ID);

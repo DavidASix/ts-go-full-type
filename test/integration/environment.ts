@@ -3,7 +3,7 @@ import { constants } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 
-export const NATIVE_VERSION = "1.0.1";
+export const SUPPORTED_NATIVE_VERSIONS: readonly string[] = ["1.0.2", "1.0.1"];
 
 async function isExecutable(path: string): Promise<boolean> {
   try { await access(path, constants.X_OK); return true; } catch { return false; }
@@ -31,16 +31,20 @@ export async function resolveIntegrationEnvironment(env: NodeJS.ProcessEnv = pro
   let nativeExtension = env.FULL_TYPE_VIEWER_NATIVE_EXTENSION;
   if (nativeExtension === undefined) {
     const extensions = join(homedir(), ".vscode-insiders", "extensions");
-    const entries = await readdir(extensions).catch(() => []);
-    nativeExtension = entries.sort().find((entry) => entry.startsWith(`typescriptteam.native-preview-${NATIVE_VERSION}-`));
+    const entries = (await readdir(extensions).catch(() => [])).sort();
+    for (const version of SUPPORTED_NATIVE_VERSIONS) {
+      nativeExtension = entries.find((entry) => entry.startsWith(`typescriptteam.native-preview-${version}-`));
+      if (nativeExtension !== undefined) break;
+    }
     if (nativeExtension !== undefined) nativeExtension = join(extensions, nativeExtension);
   }
   if (nativeExtension === undefined) {
-    throw new Error(`Install TypeScriptTeam.native-preview ${NATIVE_VERSION} or set FULL_TYPE_VIEWER_NATIVE_EXTENSION to its directory.`);
+    throw new Error(`Install TypeScriptTeam.native-preview ${SUPPORTED_NATIVE_VERSIONS.join(" or ")} or set FULL_TYPE_VIEWER_NATIVE_EXTENSION to its directory.`);
   }
   const manifest = JSON.parse(await readFile(join(nativeExtension, "package.json"), "utf8")) as Record<string, unknown>;
-  if (manifest.publisher !== "TypeScriptTeam" || manifest.name !== "native-preview" || manifest.version !== NATIVE_VERSION) {
-    throw new Error(`FULL_TYPE_VIEWER_NATIVE_EXTENSION must point to TypeScriptTeam.native-preview ${NATIVE_VERSION}.`);
+  if (manifest.publisher !== "TypeScriptTeam" || manifest.name !== "native-preview" ||
+      typeof manifest.version !== "string" || !SUPPORTED_NATIVE_VERSIONS.includes(manifest.version)) {
+    throw new Error(`FULL_TYPE_VIEWER_NATIVE_EXTENSION must point to TypeScriptTeam.native-preview ${SUPPORTED_NATIVE_VERSIONS.join(" or ")}.`);
   }
   const acceptanceFile = env.FULL_TYPE_VIEWER_ACCEPTANCE_FILE;
   if (acceptanceFile !== undefined) await access(acceptanceFile, constants.R_OK);

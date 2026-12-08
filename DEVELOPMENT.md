@@ -5,7 +5,7 @@
 - Linux x64
 - Node.js and npm
 - VS Code Insiders on `PATH` as `code-insiders`
-- `TypeScriptTeam.native-preview@1.0.1` installed in VS Code Insiders
+- `TypeScriptTeam.native-preview@1.0.2` or `1.0.1` installed in VS Code Insiders
 - `js/ts.experimental.useTsgo` enabled
 
 Install the pinned dependencies with:
@@ -60,13 +60,13 @@ The regular check is self-contained:
 npm run check
 ```
 
-The integration suite launches the repository fixture in an isolated VS Code Insiders profile. By default it discovers `code-insiders` on `PATH` and native-preview `1.0.1` under `~/.vscode-insiders/extensions`.
+The integration suite launches the repository fixture in an isolated VS Code Insiders profile. By default it discovers `code-insiders` on `PATH` and prefers native-preview `1.0.2` over `1.0.1` under `~/.vscode-insiders/extensions`.
 
 Override either path when necessary:
 
 ```sh
 FULL_TYPE_VIEWER_VSCODE=/path/to/code-insiders \
-FULL_TYPE_VIEWER_NATIVE_EXTENSION=/path/to/typescriptteam.native-preview-1.0.1-linux-x64 \
+FULL_TYPE_VIEWER_NATIVE_EXTENSION=/path/to/typescriptteam.native-preview-1.0.2-linux-x64 \
 npm run test:integration
 ```
 
@@ -103,6 +103,6 @@ When changing the version, update `package.json` and any versioned VSIX commands
 
 - **The latest change is missing after reinstalling:** run `npm run package`, reinstall with `--force`, and reload the window. A build updates `dist/`, not the existing VSIX.
 - **The view says TypeScript 7 is disabled:** enable `js/ts.experimental.useTsgo` and restart the TypeScript language server.
-- **The native extension cannot be found:** install exactly `TypeScriptTeam.native-preview@1.0.1` in VS Code Insiders, not VS Code Stable.
+- **The native extension cannot be found:** install `TypeScriptTeam.native-preview@1.0.2` or `1.0.1` in VS Code Insiders.
 - **The integration environment is not discovered:** set `FULL_TYPE_VIEWER_VSCODE` and `FULL_TYPE_VIEWER_NATIVE_EXTENSION` explicitly.
 - **A type does not update after an edit:** wait for the native project to synchronize, then use the Refresh title action.

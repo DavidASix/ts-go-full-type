@@ -33,7 +33,7 @@ The current release intentionally targets a narrow experimental environment:
 
 - Linux x64
 - VS Code Insiders `1.126` or newer
-- [`TypeScriptTeam.native-preview`](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.native-preview) `1.0.1`
+- [`TypeScriptTeam.native-preview`](https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.native-preview) `1.0.2` or `1.0.1`
 - TypeScript native preview enabled in a trusted workspace:
 
 ```json

@@ -12,7 +12,7 @@ afterEach(async () => { await rm(root, { recursive: true, force: true }); });
  * Create a temporary native extension manifest for environment validation tests.
  * @param version Document version required for cache reuse.
  */
-async function installation(version = "1.0.1") {
+async function installation(version = "1.0.2") {
   const executable = join(root, "code-insiders");
   const extension = join(root, "native-preview");
   await writeFile(executable, "#!/bin/sh\nexit 0\n");
@@ -24,7 +24,7 @@ async function installation(version = "1.0.1") {
 
 describe("integration installation discovery", () => {
   it("runs with explicit tool paths from an arbitrary installation directory", async () => {
-    const { executable, extension } = await installation();
+    const { executable, extension } = await installation("1.0.1");
     const environment = await resolveIntegrationEnvironment({ FULL_TYPE_VIEWER_VSCODE: executable, FULL_TYPE_VIEWER_NATIVE_EXTENSION: extension });
     expect(environment).toEqual({ vscodeExecutable: executable, nativeExtension: extension, acceptanceFile: undefined });
   });
